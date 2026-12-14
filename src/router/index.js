@@ -26,6 +26,11 @@ const routes = [
         component: () => import('@/views/PublicParentWhatsappGroups.vue')
     },
     {
+        path: '/enquete/:slug/:token_parent',
+        name: 'PublicSurvey',
+        component: () => import('@/views/PublicSurvey.vue')
+    },
+    {
         path: '/register',
         name: 'RegisterPage',
         component: () => import('@/views/Register.vue')
