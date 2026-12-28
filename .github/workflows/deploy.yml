@@ -7,6 +7,10 @@ on:
 
   workflow_dispatch:
 
+concurrency:
+  group: deploy-portail-front
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -88,6 +92,14 @@ jobs:
             echo "=== Vérification Nginx ==="
 
             sudo nginx -t
+
+            echo ""
+            echo "=== Publication du build ==="
+
+            publish_dir=/var/www/portail.ccib38.fr
+            test -d "$publish_dir"
+            rsync -a --exclude='/index.html' dist/ "$publish_dir/"
+            rsync -a --checksum dist/index.html "$publish_dir/index.html"
 
             echo ""
             echo "========================================"
